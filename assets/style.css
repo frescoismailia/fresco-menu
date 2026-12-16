@@ -1,8 +1,8 @@
-@font-face{font-family:Notable;src:url(Notable-Regular.ttf);font-display:swap}
-@font-face{font-family:Almarai;font-weight:300;src:url(Almarai-Light.ttf);font-display:swap}
-@font-face{font-family:Almarai;font-weight:400;src:url(Almarai-Regular.ttf);font-display:swap}
-@font-face{font-family:Almarai;font-weight:700;src:url(Almarai-Bold.ttf);font-display:swap}
-@font-face{font-family:Almarai;font-weight:800;src:url(Almarai-ExtraBold.ttf);font-display:swap}
+@font-face{font-family:Notable;src:url(Notable-Regular.woff);font-display:swap}
+@font-face{font-family:Almarai;font-weight:300;src:url(Almarai-Light.woff);font-display:swap}
+@font-face{font-family:Almarai;font-weight:400;src:url(Almarai-Regular.woff);font-display:swap}
+@font-face{font-family:Almarai;font-weight:700;src:url(Almarai-Bold.woff);font-display:swap}
+@font-face{font-family:Almarai;font-weight:800;src:url(Almarai-ExtraBold.woff);font-display:swap}
 :root{--tom:#B02A2F;--tom2:#8A1E23;--cream:#F1E8D6;--paper:#F8F2E6;--ink:#1C1B19;--mute:#7A7163;--line:#E6DBC5;--grn:#2F6B3A;--yel:#F2B935}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:120px}
@@ -48,7 +48,7 @@ img,video{display:block;max-width:100%}
 .frow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
 .fc{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:var(--ink);box-shadow:0 14px 34px rgba(60,30,20,.18)}
 .fc img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.fc:hover img{transform:scale(1.07)}
+@media (hover:hover){.fc:hover img{transform:scale(1.05)}}
 .fc:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(28,27,25,.85))}
 .fc span{position:absolute;z-index:1;bottom:16px;right:18px;left:18px;color:var(--cream)}
 .fc em{font-family:Notable;font-style:normal;font-size:clamp(18px,2vw,28px);display:block;direction:ltr;text-align:right}
@@ -84,7 +84,7 @@ main{max-width:1400px;margin:0 auto;padding:0 clamp(16px,4vw,56px) 40px}
 .cnt{font-size:13px;opacity:.8}
 .items{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .items li{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;justify-content:space-between;transition:box-shadow .2s,transform .2s}
-.items li:hover{box-shadow:0 10px 26px rgba(60,30,20,.1);transform:translateY(-2px)}
+@media (hover:hover){.items li:hover{box-shadow:0 10px 26px rgba(60,30,20,.1)}}
 .items h4{font-size:17px;font-weight:800;line-height:1.35}
 .en{display:block;font-family:Notable;font-size:10.5px;letter-spacing:.06em;color:var(--mute);direction:ltr;text-align:right;margin-top:3px}
 .items p{font-size:13px;font-weight:300;color:#5D564A;line-height:1.7;margin-top:6px}
@@ -140,7 +140,7 @@ body.open .drawer{transform:none}body.open .shade{opacity:1;pointer-events:auto}
 .wel{font-weight:800;letter-spacing:.14em;font-size:14px;text-align:center}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;width:min(100%,860px);margin-top:10px}
 .card{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 20px 50px rgba(0,0,0,.35);outline:2px solid rgba(241,232,214,.4);outline-offset:-10px;transition:transform .3s}
-.card:hover{transform:translateY(-4px)}
+@media (hover:hover){.card:hover{transform:translateY(-4px)}}
 .card img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
 .card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(28,27,25,.88))}
 .card span{position:absolute;z-index:1;bottom:22px;right:22px;left:22px;display:flex;flex-direction:column;gap:6px}
@@ -161,3 +161,7 @@ body.open .drawer{transform:none}body.open .shade{opacity:1;pointer-events:auto}
 .land .contact{width:min(100%,860px);max-width:none;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:6px}
 @media (max-width:700px){.land .contact{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.fin .contact{margin-inline:auto}}
+
+.sec{content-visibility:auto;contain-intrinsic-size:auto 1200px}
+.items li{transition:box-shadow .2s}
+@media (max-width:760px){.clip,.media,.fc{box-shadow:0 6px 16px rgba(60,30,20,.15)}.items li{box-shadow:none}}

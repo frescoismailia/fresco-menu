@@ -54,11 +54,11 @@ const WHATSAPP = "201044260244";
   const io = new IntersectionObserver(es => es.forEach(en => {
     if (!en.isIntersecting) return;
     links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + en.target.id));
-    const on = document.querySelector('.cats a.on'); on && on.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    const on = document.querySelector('.cats a.on'), nav = document.querySelector('.cats'); if (on && nav) nav.scrollTo({ left: on.offsetLeft - nav.clientWidth / 2 + on.clientWidth / 2, behavior: 'smooth' });
   }), { rootMargin: '-40% 0px -55% 0px' });
   document.querySelectorAll('.sec').forEach(s => io.observe(s));
 
   // play clips only when visible
   const vio = new IntersectionObserver(es => es.forEach(en => { const v = en.target; en.isIntersecting ? v.play().catch(() => {}) : v.pause(); }), { threshold: .2 });
-  document.querySelectorAll('.clip video').forEach(v => vio.observe(v));
+  document.querySelectorAll('video').forEach(v => vio.observe(v));
 }
