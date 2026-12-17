@@ -124,6 +124,12 @@ img,video{display:block;max-width:100%}
   .sec .body.nomedia{grid-template-columns:minmax(0,1fr)}
 }
 
+/* ---------- character clips between sections ---------- */
+.clip{margin-top:var(--s1);border-radius:var(--r);overflow:hidden;background:var(--red);color:var(--cream);box-shadow:var(--sh1)}
+.clip video{width:100%;aspect-ratio:16/9;object-fit:cover}
+.clip figcaption{padding:var(--s4) var(--s3);font-family:var(--display);font-weight:800;font-size:var(--f3)}
+@media (min-width:1024px){.clip{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:center}.clip figcaption{font-size:var(--f2)}}
+
 /* ---------- footer ---------- */
 footer{margin-top:var(--s1);background:var(--red);color:var(--cream)}
 .fin{max-width:var(--wrap);margin-inline:auto;padding:var(--s2) var(--gut);display:flex;flex-direction:column;align-items:center;gap:var(--s4);text-align:center}
